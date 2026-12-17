@@ -1,0 +1,178 @@
+{
+  "base_commit": "0e861819b96757bf51a553afd123826b6a1d9629",
+  "engineering_commit": "49a5a9dfe6374fdac717288d82d237eec385b07a",
+  "files": {
+    ".claude/settings.json": {
+      "ownership": "template",
+      "sha256": "sha256:39deef98ff5edcf77f1c4fda5838f26e20cd3cca1280e69b9d354d82b7528c25"
+    },
+    ".gitignore": {
+      "ownership": "template",
+      "sha256": "sha256:e3706ce639da6cb5bff1ca100985411e749a4d33585b82d44aa11934f017ce3d"
+    },
+    ".golangci.yml": {
+      "ownership": "template",
+      "sha256": "sha256:24f6a72dcc36053734e7d58b26eb792422dfdc9a08027826974b5cee02f3ffa1"
+    },
+    ".markdownlint.yaml": {
+      "ownership": "template",
+      "sha256": "sha256:f4572c3acc2002020815dd766fa0f7942caab9978f724e9a86fd6cc7a6f583a8"
+    },
+    ".pre-commit-config.yaml": {
+      "ownership": "template",
+      "sha256": "sha256:9e29cdafcdc9e188194e0682699907188386d86737215cfa15c3a8591b9da7b6"
+    },
+    "AGENTS.engineering.md": {
+      "ownership": "template",
+      "sha256": "sha256:d25c818f32096621841e19caf3925686fde5f9e25c93ff9a393e7fb66e6e520e"
+    },
+    "AGENTS.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:2f2602c3e8b30253ddc68c1994fcf73bf3ea238c4577e5ab5ff1bf2f2b48107b"
+    },
+    "CLAUDE.md": {
+      "ownership": "template",
+      "sha256": "symlink:AGENTS.md"
+    },
+    "LICENSE": {
+      "ownership": "template",
+      "sha256": "sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "README.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:920e707ed08b720721d5e74ef58a96ba515ef7ffd4a1666328b2fd0d9c82ac0d"
+    },
+    "THREAT_MODEL.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:d96fc7b5ca4c60de13949f1f225e4b98120384e9df81b3d9b019aff74603a534"
+    },
+    "bootstrap.sh": {
+      "ownership": "template",
+      "sha256": "sha256:565949d78aa7d704f80efc8615aca857bf0ee701b8980a868c36f544c2b97c7c"
+    },
+    "ci/Containerfile": {
+      "ownership": "template",
+      "sha256": "sha256:7c2c547542dca58c0b63c8e92e8333cb0462531ccc01cdf9da1bf02c23fb4c0d"
+    },
+    "ci/container-prepare.sh": {
+      "ownership": "template",
+      "sha256": "sha256:edaffc427c946be45ae63f6390d5258dd0a24c3b03896ee7f16dd1c192f7738a"
+    },
+    "ci/verify-isolated.sh": {
+      "ownership": "template",
+      "sha256": "sha256:6da354c33fd11c40d0640a9c2ca9ae0945e976869fda7678bcbde7214c8059cf"
+    },
+    "cmd/synology-csi/main.go": {
+      "ownership": "scaffold",
+      "sha256": "sha256:f3c0003862a61bd52af6cd32ec3d2c717a66fdd96f2da622d725776c0ad0492c"
+    },
+    "doc/architecture/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:501c2e5951c4f495a936d19c7fb1d3c93163a8adc003fffcc9d0a0b746ac31ed"
+    },
+    "doc/benchmarks/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:8a800003280765e8a8cf65b5473017b2c0f2e57ab7d8dff1759ef8d647316368"
+    },
+    "doc/considerations/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:d5fb1c0f4b356c9774ef42bb5936bef8221fbfab163ccc6ac5f2cd2316f887c6"
+    },
+    "doc/decisions/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:f61abf747d5ef909bb430834558588dd8ae56a055fa1d667264af2d9afe12b69"
+    },
+    "doc/development/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:82557c544b29aa8e9eab097f09aca378e4640b31849bae48eedd34ff747e8beb"
+    },
+    "doc/goals.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:f353f3679e7362927adf612f336ebafe33f4d6c4f8471b4bb4de11c44ac995bd"
+    },
+    "doc/guidance/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:cd9ebe4f30cc5bdd42efbb9f2bbae151a90cc2388903ef5580ed1799a93a24ee"
+    },
+    "doc/inbox/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:0290e6db6c0dca714abc6723362eedf8189658e63e1311204a41961b0c7bad10"
+    },
+    "doc/index.md": {
+      "ownership": "template",
+      "sha256": "sha256:15fa1389bfa32f0499d3b92cd89ac94cf9a8a88d76b442fe53ebdccd0ab2b30f"
+    },
+    "doc/log.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:48c2e1dc13c4b02fb1a8f20b78ba728300859356bc7f272445d9751ee6bcf0f1"
+    },
+    "doc/overview.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:6bdc63d3ecf0ec8bcce36511952bfa239af9ee4a242e040b9910b8d4f2f1d782"
+    },
+    "doc/plans/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:a06759135fbc1d21a5beb880b245fabe9a2a891a093764451fcb5711eec1badf"
+    },
+    "doc/runbooks/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:1cbf2356acdedc44496f23998bc19f6f6ce07352944dd32f60cc44fda10ec9e4"
+    },
+    "doc/runbooks/wiki-lint.md": {
+      "ownership": "template",
+      "sha256": "sha256:a515a4de3a3e6fd0bce48327b22bbddb7e70afe5504e2d814e1f8b963228abce"
+    },
+    "doc/sources/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:db4698b7c10ca055d55fa5ad488ab84a9fcd4944a83150d7544adcd4c3ac98a2"
+    },
+    "doc/status.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:7fbfcd6168f00ebd4a10f28664101a822d94a77142a43cffa8e06240369e570f"
+    },
+    "doc/vision/README.md": {
+      "ownership": "template",
+      "sha256": "sha256:fd036c9454ed03b4c0e5b0a60eb294dccd24d1d422c332e34f096d1b98ae9ea3"
+    },
+    "external/.gitignore": {
+      "ownership": "template",
+      "sha256": "sha256:80e641325469251385d18c5618d1b77a55b172e4673c648175e6dc8d869c794f"
+    },
+    "external/readme.md": {
+      "ownership": "scaffold",
+      "sha256": "sha256:c4e5ce907ae7605e90e5ed90eee93c275ff66e61d470f1150c63d3095562c35d"
+    },
+    "gate.toml": {
+      "ownership": "scaffold",
+      "sha256": "sha256:b5d207defd4dda8f79f647ed79eb13cd61c97e2567f20cc565ba1af74f2b728d"
+    },
+    "go.mod": {
+      "ownership": "scaffold",
+      "sha256": "sha256:c79008e020071cc436c3078a221a13d52be3893bf6e0b5d0fe0b4d0c3d43a5f0"
+    },
+    "go.sum": {
+      "ownership": "scaffold",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "internal/core/core.go": {
+      "ownership": "scaffold",
+      "sha256": "sha256:0482c4ee92bfedca7b9eeb730b600f277ba03e19209cd4eb18390293649f4cf7"
+    },
+    "internal/core/core_test.go": {
+      "ownership": "scaffold",
+      "sha256": "sha256:e6c142193875cdf2346f1cfea20d2b805a103f75b1d72f23e30a7a955bc021c1"
+    },
+    "mise.toml": {
+      "ownership": "scaffold",
+      "sha256": "sha256:f6f6d7b505c35431883138866c239a20bcf193c4c7c57a1fa5a620cdd6265091"
+    },
+    "schemas/cli-contract.schema.json": {
+      "ownership": "scaffold",
+      "sha256": "sha256:2043be3980b56f7bc2799807b2e3e8444e546c1fc452b5c728ed4ea409b216da"
+    }
+  },
+  "package_name": "synology_csi",
+  "profile": "go",
+  "project_name": "synology-csi",
+  "schema_version": "1.0"
+}
