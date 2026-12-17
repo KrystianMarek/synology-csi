@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - "v*.*.*-alpine.*"
+      - "v*.*.*"
 
 permissions:
   contents: read
@@ -98,9 +98,8 @@ jobs:
           flavor: |
             latest=false
           tags: |
-            type=ref,event=tag
-            type=match,pattern=^(v\d+\.\d+\.\d+-alpine)\.\d+$,group=1
-            type=sha,prefix=sha-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
 
       - name: Build and push multi-arch image with SBOM and BuildKit provenance
         id: build
@@ -121,31 +120,34 @@ jobs:
         with:
           subject-name: ${{ steps.repo.outputs.image }}
           subject-digest: ${{ steps.build.outputs.digest }}
-          push-to-registry: true
+          # Keep provenance in GitHub Attestations store without pushing a sha256-<digest> tag to GHCR.
+          push-to-registry: false
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IMAGE: ${{ steps.repo.outputs.image }}
+          IMAGE_TAG: ${{ steps.meta.outputs.version }}
           DIGEST: ${{ steps.build.outputs.digest }}
           TAG: ${{ github.ref_name }}
           UPSTREAM_REF: ${{ steps.repo.outputs.upstream_ref }}
         run: |
           set -euo pipefail
+          DOCKER_TAG="${IMAGE_TAG:-${TAG#v}}"
           NOTES="$(cat <<RELEASE_EOF
           Multi-arch (\`linux/amd64\`, \`linux/arm64\`) Alpine 3.21 build of \`SynologyOpenSource/synology-csi\` pinned at commit \`${UPSTREAM_REF}\`.
 
           ### Container Image
 
           \`\`\`text
-          ${IMAGE}:${TAG}
+          ${IMAGE}:${DOCKER_TAG}
           ${IMAGE}@${DIGEST}
           \`\`\`
 
           ### Verification
 
           \`\`\`bash
-          docker manifest inspect ${IMAGE}:${TAG}
+          docker manifest inspect ${IMAGE}:${DOCKER_TAG}
           gh attestation verify oci://${IMAGE}@${DIGEST} --owner ${GITHUB_REPOSITORY_OWNER}
           \`\`\`
           RELEASE_EOF

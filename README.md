@@ -37,14 +37,14 @@ and SLSA build provenance attestations are published to GitHub Container
 Registry on every release tag:
 
 ```bash
-# Pull by release tag
-docker pull ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1
+# Pull by short semver tag (e.g. 1.4.0 or 1.4 from git tag v1.4.0)
+docker pull ghcr.io/krystianmarek/synology-csi:1.4.0
 
 # Prefer immutable digest pinning in Kubernetes manifests
-# image: ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1@sha256:<digest>
+# image: ghcr.io/krystianmarek/synology-csi:1.4.0@sha256:<digest>
 
 # Verify GitHub build provenance attestation
-gh attestation verify oci://ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1 \
+gh attestation verify oci://ghcr.io/krystianmarek/synology-csi:1.4.0 \
   --owner KrystianMarek
 ```
 

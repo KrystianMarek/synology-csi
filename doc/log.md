@@ -13,6 +13,15 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-17] decision | Switch GHCR release workflow to short semver Docker tags
+
+Updated `.github/workflows/release.yml` to trigger on `v*.*.*` git tags and
+publish short semver Docker tags (`{{version}}` and `{{major}}.{{minor}}`, e.g.
+`1.4.0` and `1.4` for `v1.4.0`) with `latest=false`, dropping `-alpine.*`,
+`sha-*`, and the `sha256-<digest>` OCI referrer tag (`push-to-registry: false`
+on `actions/attest-build-provenance`, keeping GitHub Attestations store and
+BuildKit inline SBOM/provenance intact). Updated `README.md` examples.
+
 ## [2026-12-17] progress | Completed synology-csi-oss-ci and published v1.4.0-alpine.1
 
 Added SHA-pinned `.github/workflows/ci.yml` and `.github/workflows/release.yml`,
