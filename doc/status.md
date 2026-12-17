@@ -8,8 +8,9 @@ _Last updated: 2026-12-17_
 
 ## In progress
 
-- Epic `synology-csi-oss`: 1/3 child tasks complete; ready to begin
-  `synology-csi-oss-ci`.
+- `synology-csi-oss-ci` claimed; implementation plan drafted at
+  [2026-12-17-synology-csi-oss-ci.md](plans/2026-12-17-synology-csi-oss-ci.md)
+  and awaiting user approval before writing workflow files or pushing to GitHub.
 
 ## Done recently
 
@@ -35,8 +36,9 @@ _Last updated: 2026-12-17_
 
 ## Next up
 
-- Claim `synology-csi-oss-ci` and draft its implementation plan under
-  `doc/plans/`.
+- Get user approval on
+  [2026-12-17-synology-csi-oss-ci.md](plans/2026-12-17-synology-csi-oss-ci.md),
+  then open `.worktrees/synology-csi-oss-ci` and implement.
 
 ## Related
 

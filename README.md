@@ -30,6 +30,24 @@ and curated patch series on top of pinned upstream
      `local:` and run directly inside the Alpine container without `chroot` or
      host `/usr/bin/env`.
 
+## Published Container Images (GHCR)
+
+Multi-arch images (`linux/amd64` and `linux/arm64`) with embedded SPDX SBOMs
+and SLSA build provenance attestations are published to GitHub Container
+Registry on every release tag:
+
+```bash
+# Pull by release tag
+docker pull ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1
+
+# Prefer immutable digest pinning in Kubernetes manifests
+# image: ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1@sha256:<digest>
+
+# Verify GitHub build provenance attestation
+gh attestation verify oci://ghcr.io/krystianmarek/synology-csi:v1.4.0-alpine.1 \
+  --owner KrystianMarek
+```
+
 ## Configuration Examples
 
 ### Split Control / Data Plane (`client-info.yml`)

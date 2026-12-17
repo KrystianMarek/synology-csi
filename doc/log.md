@@ -13,6 +13,14 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-17] progress | Implementation plan drafted for synology-csi-oss-ci
+
+Added `github` remote (`git@github.com:KrystianMarek/synology-csi.git`),
+verified public repository visibility and clean git history, claimed
+`synology-csi-oss-ci`, and drafted
+[2026-12-17-synology-csi-oss-ci.md](plans/2026-12-17-synology-csi-oss-ci.md).
+Awaiting user approval before writing workflow files or publishing.
+
 ## [2026-12-17] progress | Completed synology-csi-oss-extract
 
 Extracted and anonymized root `Dockerfile`, curated patch series
