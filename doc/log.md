@@ -13,6 +13,26 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-17] progress | Completed synology-csi-oss-extract
+
+Extracted and anonymized root `Dockerfile`, curated patch series
+(`0001-iscsi-portal-host-and-blockdev.patch` with RFC 5737 test IPs and
+`0002-hostexec-container-fallback.patch` with `hostexec_test.go` unit tests),
+Apache-2.0 `NOTICE`, generic OSS `README.md`, and `THREAT_MODEL.md`.
+Replaced starter Go template with `cmd/patchaudit` + `internal/patchaudit`
+(`github.com/KrystianMarek/synology-csi`) and verified `go test -race`,
+`factory-gate probe`, `R1`, isolated `R2`, multi-arch `docker buildx`,
+and `pre-commit`. See
+[2026-12-17-synology-csi-oss-extract.md](plans/2026-12-17-synology-csi-oss-extract.md).
+
+## [2026-12-17] progress | Implementation plan drafted for synology-csi-oss-extract
+
+Claimed `synology-csi-oss-extract` and drafted the implementation plan at
+[doc/plans/2026-12-17-synology-csi-oss-extract.md](plans/2026-12-17-synology-csi-oss-extract.md)
+after read-only inspection of the source build files and upstream
+`SynologyOpenSource/synology-csi` `v1.4.0` (`02af05d973c19cf7b91802452afe7271bd6a7400`).
+Awaiting user approval before starting implementation.
+
 ## [2026-12-17] progress | Repository initialized with ai-assisted-development and ai-assisted-engineering
 
 Bootstrapped `synology-csi` from `ai-assisted-engineering` (`go` profile,

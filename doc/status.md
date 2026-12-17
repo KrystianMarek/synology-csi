@@ -8,24 +8,34 @@ _Last updated: 2026-12-17_
 
 ## In progress
 
-- Repository bootstrap complete; ready to begin `synology-csi-oss-extract`.
+- Epic `synology-csi-oss`: 1/3 child tasks complete; ready to begin
+  `synology-csi-oss-ci`.
 
 ## Done recently
 
+- Completed `synology-csi-oss-extract` ([plan](plans/2026-12-17-synology-csi-oss-extract.md)):
+  - Extracted root multi-arch Alpine `Dockerfile` (pinned upstream `v1.4.0`
+    `02af05d973c19cf7b91802452afe7271bd6a7400`, OCI labels, `/licenses/`).
+  - Extracted and anonymized `patches/0001-iscsi-portal-host-and-blockdev.patch`
+    (RFC 5737 IPs) and added `pkg/utils/hostexec/hostexec_test.go` unit tests to
+    `patches/0002-hostexec-container-fallback.patch`.
+  - Added Apache-2.0 `NOTICE`, generic OSS `README.md`, and updated
+    `THREAT_MODEL.md`.
+  - Replaced Go starter template with stdlib `cmd/patchaudit` +
+    `internal/patchaudit` (`dist/synology-csi-audit`) and verified `go test`,
+    `factory-gate probe`, `R1`, isolated `R2`, multi-arch `docker buildx`, and
+    `pre-commit`.
 - Created dedicated repository and initialized `ai-assisted-development` +
   `ai-assisted-engineering` (Go profile) baseline with `pre-commit`, `bd`, and
   LLM Wiki scaffolding.
-- Transferred `synology-csi-oss` epic and child tasks into this repository's
-  `bd` database.
 
 ## Blocked / waiting
 
-- `synology-csi-oss-ci` (blocked by `synology-csi-oss-extract`)
 - `synology-csi-oss-cutover` (blocked by `synology-csi-oss-ci`)
 
 ## Next up
 
-- Claim `synology-csi-oss-extract` and write an implementation plan under
+- Claim `synology-csi-oss-ci` and draft its implementation plan under
   `doc/plans/`.
 
 ## Related

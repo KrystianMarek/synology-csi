@@ -3,8 +3,8 @@ go = "1.24"
 golangci-lint = "latest"
 
 [tasks.build]
-description = "Build static Go binary"
-run = "mkdir -p dist && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o dist/synology-csi ./cmd/synology-csi"
+description = "Build static Go patchaudit CLI binary"
+run = "mkdir -p dist && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o dist/synology-csi-audit ./cmd/patchaudit"
 
 [tasks.lint]
 description = "Run gofmt and golangci-lint"

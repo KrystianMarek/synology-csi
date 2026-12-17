@@ -1,0 +1,167 @@
+diff --git a/main.go b/main.go
+index de6e2de..b8ad56b 100644
+--- a/main.go
++++ b/main.go
+@@ -34,6 +34,7 @@ var (
+ 	multipathPath  = ""
+ 	multipathdPath = ""
+ 	nvmePath       = ""
++	blockdevPath   = ""
+ )
+ 
+ var rootCmd = &cobra.Command{
+@@ -86,6 +87,7 @@ func driverStart() error {
+ 		"multipath":  multipathPath,
+ 		"multipathd": multipathdPath,
+ 		"nvme":       nvmePath,
++		"blockdev":   blockdevPath,
+ 	}
+ 	cmdExecutor, err := hostexec.New(cmdMap, chrootDir)
+ 	if err != nil {
+@@ -133,6 +135,7 @@ func addFlags(cmd *cobra.Command) {
+ 	cmd.PersistentFlags().StringVar(&multipathPath, "multipath-path", multipathPath, "Full path of multipath executable")
+ 	cmd.PersistentFlags().StringVar(&multipathdPath, "multipathd-path", multipathdPath, "Full path of multipathd executable")
+ 	cmd.PersistentFlags().StringVar(&nvmePath, "nvme-path", nvmePath, "Full path of nvme executable")
++	cmd.PersistentFlags().StringVar(&blockdevPath, "blockdev-path", blockdevPath, "Full path of blockdev executable")
+ 
+ 	cmd.MarkFlagRequired("endpoint")
+ 	cmd.MarkFlagRequired("client-info")
+diff --git a/pkg/driver/nodeserver.go b/pkg/driver/nodeserver.go
+index 5e03b17..713e179 100644
+--- a/pkg/driver/nodeserver.go
++++ b/pkg/driver/nodeserver.go
+@@ -191,6 +191,19 @@ func createTargetMountPath(mounter mount.Interface, mountPath string, isBlock bo
+ 	return notMount, nil
+ }
+ 
++func resolveIscsiPortalIP(dsm *webapi.DSM, fallbackHost string) string {
++	portalHost := fallbackHost
++	if dsm != nil && dsm.IscsiPortalHost != "" {
++		portalHost = dsm.IscsiPortalHost
++	}
++	ips, err := utils.LookupIPv4(portalHost)
++	if err != nil {
++		log.Error(err)
++		return portalHost
++	}
++	return ips[0]
++}
++
+ func (ns *nodeServer) getPortals(dsmIp string) []string {
+ 	portals := []string{}
+ 
+@@ -200,13 +213,8 @@ func (ns *nodeServer) getPortals(dsmIp string) []string {
+ 		return portals
+ 	}
+ 
+-	ips, err := utils.LookupIPv4(dsmIp)
+-	if err != nil {
+-		log.Error(err)
+-		portals = append(portals, fmt.Sprintf("%s:%d", dsmIp, ISCSIPort))
+-	} else {
+-		portals = append(portals, fmt.Sprintf("%s:%d", ips[0], ISCSIPort)) //get the first ip
+-	}
++	portalIP := resolveIscsiPortalIP(dsm, dsmIp)
++	portals = append(portals, fmt.Sprintf("%s:%d", portalIP, ISCSIPort))
+ 
+ 	if dsm.IsUC() && ns.tools.IsMultipathEnabled() {
+ 		dsm2, err := dsm.GetAnotherController()
+@@ -347,7 +355,9 @@ func (ns *nodeServer) logoutTarget(k8sVolume *models.K8sVolumeRespSpec) {
+ 		}
+ 	}
+ 
+-	ns.Initiator.logout(k8sVolume.Target.Iqn, k8sVolume.DsmIp)
++	dsm, _ := ns.dsmService.GetDsm(k8sVolume.DsmIp)
++	portalIP := resolveIscsiPortalIP(dsm, k8sVolume.DsmIp)
++	ns.Initiator.logout(k8sVolume.Target.Iqn, portalIP)
+ }
+ 
+ // XFS refuses to mount a filesystem whose UUID is already in use on the host.
+diff --git a/pkg/driver/nodeserver_test.go b/pkg/driver/nodeserver_test.go
+index e9a807b..0000000 100644
+--- a/pkg/driver/nodeserver_test.go
++++ b/pkg/driver/nodeserver_test.go
+@@ -19,6 +19,8 @@ package driver
+ import (
+ 	"reflect"
+ 	"testing"
++
++	"github.com/SynologyOpenSource/synology-csi/pkg/dsm/webapi"
+ )
+ 
+ func TestWithXfsMountOptions(t *testing.T) {
+@@ -70,3 +72,38 @@ func TestWithXfsMountOptions(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestResolveIscsiPortalIP(t *testing.T) {
++	tests := []struct {
++		name         string
++		dsm          *webapi.DSM
++		fallbackHost string
++		want         string
++	}{
++		{
++			name:         "explicit iscsiPortalHost overrides management host",
++			dsm:          &webapi.DSM{Ip: "192.0.2.10", IscsiPortalHost: "198.51.100.20"},
++			fallbackHost: "192.0.2.10",
++			want:         "198.51.100.20",
++		},
++		{
++			name:         "empty iscsiPortalHost falls back to fallbackHost",
++			dsm:          &webapi.DSM{Ip: "192.0.2.10"},
++			fallbackHost: "192.0.2.10",
++			want:         "192.0.2.10",
++		},
++		{
++			name:         "nil DSM falls back to fallbackHost",
++			dsm:          nil,
++			fallbackHost: "203.0.113.30",
++			want:         "203.0.113.30",
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := resolveIscsiPortalIP(tt.dsm, tt.fallbackHost); got != tt.want {
++				t.Errorf("resolveIscsiPortalIP(%+v, %q) = %q, want %q", tt.dsm, tt.fallbackHost, got, tt.want)
++			}
++		})
++	}
++}
+diff --git a/pkg/dsm/common/config.go b/pkg/dsm/common/config.go
+index 9a988fa..c2890b1 100644
+--- a/pkg/dsm/common/config.go
++++ b/pkg/dsm/common/config.go
+@@ -19,6 +19,7 @@ type ClientInfo struct {
+ 	TLSCACert          string `yaml:"tlsCACert"`
+ 	TLSServerName      string `yaml:"tlsServerName"`
+ 	InsecureSkipVerify bool   `yaml:"insecureSkipVerify"`
++	IscsiPortalHost    string `yaml:"iscsiPortalHost"`
+ }
+ 
+ type SynoInfo struct {
+diff --git a/pkg/dsm/service/dsm.go b/pkg/dsm/service/dsm.go
+index 1ac01ee..3907355 100644
+--- a/pkg/dsm/service/dsm.go
++++ b/pkg/dsm/service/dsm.go
+@@ -47,6 +47,7 @@ func (service *DsmService) AddDsm(client common.ClientInfo) error {
+ 		TLSCACert:          client.TLSCACert,
+ 		TLSServerName:      client.TLSServerName,
+ 		InsecureSkipVerify: client.InsecureSkipVerify,
++		IscsiPortalHost:    client.IscsiPortalHost,
+ 	}
+ 	err := dsm.Login()
+ 	if err != nil {
+diff --git a/pkg/dsm/webapi/dsmwebapi.go b/pkg/dsm/webapi/dsmwebapi.go
+index a9d7b86..ef3e3dc 100644
+--- a/pkg/dsm/webapi/dsmwebapi.go
++++ b/pkg/dsm/webapi/dsmwebapi.go
+@@ -29,6 +29,7 @@ type DSM struct {
+ 	TLSCACert          string
+ 	TLSServerName      string
+ 	InsecureSkipVerify bool
++	IscsiPortalHost    string
+ 	SystemInfo
+ }
+ 

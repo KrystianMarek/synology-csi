@@ -1,0 +1,18 @@
+synology-csi (multi-arch Alpine build & curated patch series)
+
+This repository packages and patches upstream SynologyOpenSource/synology-csi:
+  Upstream: https://github.com/SynologyOpenSource/synology-csi
+  Pinned release: v1.4.0 (commit 02af05d973c19cf7b91802452afe7271bd6a7400)
+  Copyright 2021 Synology Inc.
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modifications distributed by this repository (see patches/ and Dockerfile):
+  - patches/0001-iscsi-portal-host-and-blockdev.patch: adds optional
+    iscsiPortalHost in client-info.yml for split control/data-plane iSCSI
+    portal routing (login and logout) and a --blockdev-path CLI flag wired
+    into hostexec.
+  - patches/0002-hostexec-container-fallback.patch: adds a local: command
+    prefix in pkg/utils/hostexec to bypass host env/chroot wrapping for tools
+    bundled inside the container image.
+  - Dockerfile: builds multi-arch (linux/amd64, linux/arm64) Alpine Linux
+    container images with storage utilities including btrfs-progs.

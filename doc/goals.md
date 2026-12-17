@@ -13,7 +13,7 @@ change in [log.md](log.md).
 ## Current cycle (short horizon)
 
 - [ ] Complete epic `synology-csi-oss`:
-  - [ ] `synology-csi-oss-extract` — Extract, generalize, and anonymize
+  - [x] `synology-csi-oss-extract` — Extract, generalize, and anonymize
         patches, `Dockerfile`, unit tests, license/attribution, and README.
   - [ ] `synology-csi-oss-ci` — Set up CI/CD and multi-arch GHCR release
         publishing with SBOM/provenance attestations.

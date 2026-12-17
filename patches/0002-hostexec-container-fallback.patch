@@ -1,0 +1,139 @@
+diff --git a/pkg/utils/hostexec/hostexec.go b/pkg/utils/hostexec/hostexec.go
+index d961ab1..996c9b3 100644
+--- a/pkg/utils/hostexec/hostexec.go
++++ b/pkg/utils/hostexec/hostexec.go
+@@ -82,6 +82,9 @@ func (h *hostexec) wrapChroot(cmd string, args ...string) (string, []string) {
+ 
+ func (h *hostexec) wrap(cmd string, args ...string) (string, []string) {
+ 	cmd, args = h.resolveCmd(cmd, args...)
++	if strings.HasPrefix(cmd, "local:") {
++		return strings.TrimPrefix(cmd, "local:"), args
++	}
+ 	cmd, args = h.wrapEnv(cmd, args...)
+ 	cmd, args = h.wrapChroot(cmd, args...)
+ 
+diff --git a/pkg/utils/hostexec/hostexec_test.go b/pkg/utils/hostexec/hostexec_test.go
+index c0b48d4..0000000 100644
+--- a/pkg/utils/hostexec/hostexec_test.go
++++ b/pkg/utils/hostexec/hostexec_test.go
+@@ -391,3 +391,120 @@ func TestHostexec_CommandContext(t *testing.T) {
+ 		t.Errorf("Command() c = %v, want %v", c, successCmd)
+ 	}
+ }
++
++func TestHostexec_wrapLocalPrefix(t *testing.T) {
++	tests := []struct {
++		name     string
++		cmd      string
++		args     []string
++		chroot   string
++		cmdMap   map[string]string
++		wantCmd  string
++		wantArgs []string
++	}{
++		{
++			name:     "mapped local absolute path bypasses env and chroot",
++			cmd:      "blockdev",
++			args:     []string{"--flushbufs", "/dev/sda"},
++			chroot:   "/host",
++			cmdMap:   map[string]string{"blockdev": "local:/sbin/blockdev"},
++			wantCmd:  "/sbin/blockdev",
++			wantArgs: []string{"--flushbufs", "/dev/sda"},
++		},
++		{
++			name:     "mapped local bare binary bypasses env and chroot",
++			cmd:      "blockdev",
++			args:     []string{"--getsize64", "/dev/sda"},
++			chroot:   "/host",
++			cmdMap:   map[string]string{"blockdev": "local:blockdev"},
++			wantCmd:  "blockdev",
++			wantArgs: []string{"--getsize64", "/dev/sda"},
++		},
++		{
++			name:     "direct local command without cmdMap bypasses env and chroot",
++			cmd:      "local:/usr/bin/echo",
++			args:     []string{"hello"},
++			chroot:   "/host",
++			cmdMap:   nil,
++			wantCmd:  "/usr/bin/echo",
++			wantArgs: []string{"hello"},
++		},
++		{
++			name:     "non-local mapped absolute path still wraps with chroot",
++			cmd:      "blockdev",
++			args:     []string{"--flushbufs", "/dev/sda"},
++			chroot:   "/host",
++			cmdMap:   map[string]string{"blockdev": "/sbin/blockdev"},
++			wantCmd:  "/usr/sbin/chroot",
++			wantArgs: []string{"/host", "/sbin/blockdev", "--flushbufs", "/dev/sda"},
++		},
++		{
++			name:     "non-local bare command still wraps with env and chroot",
++			cmd:      "blockdev",
++			args:     []string{"--flushbufs", "/dev/sda"},
++			chroot:   "/host",
++			cmdMap:   nil,
++			wantCmd:  "/usr/sbin/chroot",
++			wantArgs: []string{"/host", "/usr/bin/env", "-i", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "blockdev", "--flushbufs", "/dev/sda"},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			h := &hostexec{
++				commandMap: tt.cmdMap,
++				chrootDir:  tt.chroot,
++			}
++			gotCmd, gotArgs := h.wrap(tt.cmd, tt.args...)
++			if gotCmd != tt.wantCmd {
++				t.Errorf("wrap() cmd = %q, want %q", gotCmd, tt.wantCmd)
++			}
++			if !reflect.DeepEqual(gotArgs, tt.wantArgs) {
++				t.Errorf("wrap() args = %v, want %v", gotArgs, tt.wantArgs)
++			}
++		})
++	}
++}
++
++func TestHostexec_CommandLocalFallback(t *testing.T) {
++	successCmd := dummyCmd{}
++	var gotCmd string
++	var gotArgs []string
++
++	execDouble := &dummyInterface{
++		commandFunc: func(cmd string, args ...string) exec.Cmd {
++			gotCmd = cmd
++			gotArgs = args
++			return successCmd
++		},
++		commandContextFunc: func(_ context.Context, cmd string, args ...string) exec.Cmd {
++			gotCmd = cmd
++			gotArgs = args
++			return successCmd
++		},
++	}
++
++	h := &hostexec{
++		Executor: execDouble,
++		commandMap: map[string]string{
++			"blockdev": "local:/sbin/blockdev",
++		},
++		chrootDir: "/host",
++	}
++
++	if c := h.Command("blockdev", "--flushbufs", "/dev/sda"); c != successCmd {
++		t.Fatalf("Command() = %v, want %v", c, successCmd)
++	}
++	if gotCmd != "/sbin/blockdev" || !reflect.DeepEqual(gotArgs, []string{"--flushbufs", "/dev/sda"}) {
++		t.Errorf("Command() dispatched (%q, %v), want (%q, %v)", gotCmd, gotArgs, "/sbin/blockdev", []string{"--flushbufs", "/dev/sda"})
++	}
++
++	gotCmd = ""
++	gotArgs = nil
++	if c := h.CommandContext(context.Background(), "blockdev", "--getsize64", "/dev/sda"); c != successCmd {
++		t.Fatalf("CommandContext() = %v, want %v", c, successCmd)
++	}
++	if gotCmd != "/sbin/blockdev" || !reflect.DeepEqual(gotArgs, []string{"--getsize64", "/dev/sda"}) {
++		t.Errorf("CommandContext() dispatched (%q, %v), want (%q, %v)", gotCmd, gotArgs, "/sbin/blockdev", []string{"--getsize64", "/dev/sda"})
++	}
++}
