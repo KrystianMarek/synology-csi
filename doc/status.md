@@ -47,7 +47,7 @@ _Last updated: 2026-12-17_
 ## Next up
 
 - `synology-csi-oss-cutover` — cut over downstream cluster manifests to
-  `ghcr.io/krystianmarek/synology-csi@sha256:8fdee575e359190a7d6c47c2d924f127d555f6e70d4061a56f770ad8edb4fc00`
+  `ghcr.io/krystianmarek/synology-csi:1.4.0@sha256:b5ef08434850096285ed4437fb220dedbf9cd63e6941761a2fdb77193512d599`
   and retire the legacy in-tree build.
 
 ## Related

@@ -13,6 +13,14 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-17] progress | Published v1.4.0 with short semver GHCR tags
+
+Tagged `v1.4.0` on `1cca54c` and published via Release run `50163235218` to
+`ghcr.io/krystianmarek/synology-csi:1.4.0@sha256:b5ef08434850096285ed4437fb220dedbf9cd63e6941761a2fdb77193512d599`
+(tags `1.4.0` and `1.4`; no `sha-*` or `sha256-<digest>` tags created).
+Verified unauthenticated `linux/amd64` and `linux/arm64` pulls, runtime smoke
+test, and `gh attestation verify` against `KrystianMarek`.
+
 ## [2026-12-17] decision | Switch GHCR release workflow to short semver Docker tags
 
 Updated `.github/workflows/release.yml` to trigger on `v*.*.*` git tags and
