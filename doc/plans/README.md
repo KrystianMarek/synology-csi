@@ -14,7 +14,7 @@ This directory contains implementation plans, feature roadmaps, and design docum
 | Plan | Description | Status | Date |
 |------|-------------|--------|------|
 | [2026-12-17-synology-csi-oss-extract.md](2026-12-17-synology-csi-oss-extract.md) | Extract, generalize, and anonymize `synology-csi` patches, `Dockerfile`, unit tests, OSS docs, and `factory-gate` audit CLI (`synology-csi-oss-extract`) | Complete | 2026-12-17 |
-| [2026-12-17-synology-csi-oss-ci.md](2026-12-17-synology-csi-oss-ci.md) | Set up GitHub Actions CI/CD, multi-arch GHCR publishing, SBOM/provenance attestations, and initial public release (`synology-csi-oss-ci`) | Active | 2026-12-17 |
+| [2026-12-17-synology-csi-oss-ci.md](2026-12-17-synology-csi-oss-ci.md) | Set up GitHub Actions CI/CD, multi-arch GHCR publishing, SBOM/provenance attestations, and initial public release (`synology-csi-oss-ci`) | Complete | 2026-12-17 |
 
 Status vocabulary: `Planning` → `Approved` → `Active` → `Complete` / `Superseded` / `Parked` / `Disabled`.
 

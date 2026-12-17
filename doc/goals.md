@@ -15,8 +15,8 @@ change in [log.md](log.md).
 - [ ] Complete epic `synology-csi-oss`:
   - [x] `synology-csi-oss-extract` — Extract, generalize, and anonymize
         patches, `Dockerfile`, unit tests, license/attribution, and README.
-  - [ ] `synology-csi-oss-ci` — Set up CI/CD and multi-arch GHCR release
-        publishing with SBOM/provenance attestations.
+  - [x] `synology-csi-oss-ci` — Set up CI/CD and multi-arch GHCR release
+        publishing with SBOM/provenance attestations (`v1.4.0-alpine.1`).
   - [ ] `synology-csi-oss-cutover` — Cut over downstream cluster manifests to
         the digest-pinned GHCR image and retire the legacy in-tree build.
 

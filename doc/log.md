@@ -13,6 +13,18 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-17] progress | Completed synology-csi-oss-ci and published v1.4.0-alpine.1
+
+Added SHA-pinned `.github/workflows/ci.yml` and `.github/workflows/release.yml`,
+updated `README.md` and `THREAT_MODEL.md`, verified green CI on `main`
+(`f0c88cc`, run `50155042991`), and tagged/published initial release
+`v1.4.0-alpine.1` (run `50155970757`) to
+`ghcr.io/krystianmarek/synology-csi@sha256:8fdee575e359190a7d6c47c2d924f127d555f6e70d4061a56f770ad8edb4fc00`
+(`v1.4.0-alpine.1`, `v1.4.0-alpine`, `sha-f0c88cc`; no `latest`). Verified
+unauthenticated public pulls for `linux/amd64` and `linux/arm64`, container
+runtime smoke checks, and `gh attestation verify` against `KrystianMarek`. See
+[2026-12-17-synology-csi-oss-ci.md](plans/2026-12-17-synology-csi-oss-ci.md).
+
 ## [2026-12-17] progress | Implementation plan drafted for synology-csi-oss-ci
 
 Added `github` remote (`git@github.com:KrystianMarek/synology-csi.git`),

@@ -1,7 +1,7 @@
 # Plan: CI/CD and Public GitHub + GHCR Multi-Arch Release Pipeline (`synology-csi-oss-ci`)
 
 - **Ticket:** `synology-csi-oss-ci` (parent epic: `synology-csi-oss`)
-- **Status:** Active
+- **Status:** Complete
 - **Date:** 2026-12-17
 - **Target GitHub repository:** `https://github.com/KrystianMarek/synology-csi` (verified `PUBLIC`, remote `github` configured)
 - **Target OCI image:** `ghcr.io/krystianmarek/synology-csi`
@@ -103,25 +103,26 @@ unauthenticated public pulls for both architectures.
 
 ## Tasks
 
-- [ ] Open worktree `.worktrees/synology-csi-oss-ci` via `bd worktree create`.
-- [ ] Add `.github/workflows/ci.yml` with SHA-pinned Actions and multi-arch
+- [x] Open worktree `.worktrees/synology-csi-oss-ci` via `bd worktree create`.
+- [x] Add `.github/workflows/ci.yml` with SHA-pinned Actions and multi-arch
       verification + smoke test.
-- [ ] Add `.github/workflows/release.yml` with SHA-pinned Actions, GHCR push,
+- [x] Add `.github/workflows/release.yml` with SHA-pinned Actions, GHCR push,
       OCI SBOM/provenance, `actions/attest-build-provenance`, and GitHub
       Release creation.
-- [ ] Update `README.md` and `THREAT_MODEL.md` with GHCR pull, digest-pinning,
+- [x] Update `README.md` and `THREAT_MODEL.md` with GHCR pull, digest-pinning,
       and attestation verification guidance.
-- [ ] Run local quality gates (`pre-commit run --all-files`,
+- [x] Run local quality gates (`pre-commit run --all-files`,
       `./dist/synology-csi-audit --root .`, `factory-gate verify --tier R1`,
       and full-history anonymization/secret scan).
-- [ ] Merge to `main`, push to `origin` and `github`, and confirm `ci.yml`
-      passes on GitHub Actions.
-- [ ] Create and push annotated tag `v1.4.0-alpine.1` to `origin` and `github`,
-      and confirm `release.yml` completes.
-- [ ] Confirm GHCR package visibility is **Public** and verify unauthenticated
+- [x] Merge to `main`, push to `origin` and `github`, and confirm `ci.yml`
+      passes on GitHub Actions (run `50155042991`).
+- [x] Create and push annotated tag `v1.4.0-alpine.1` to `origin` and `github`,
+      and confirm `release.yml` completes (run `50155970757`, digest
+      `sha256:8fdee575e359190a7d6c47c2d924f127d555f6e70d4061a56f770ad8edb4fc00`).
+- [x] Confirm GHCR package visibility is **Public** and verify unauthenticated
       pull of both `linux/amd64` and `linux/arm64` digests + attestation
-      verification.
-- [ ] Update wiki (`doc/status.md`, `doc/goals.md`, `doc/log.md`,
+      verification (`gh attestation verify`).
+- [x] Update wiki (`doc/status.md`, `doc/goals.md`, `doc/log.md`,
       `doc/plans/README.md`, this plan), tear down worktree, close
       `synology-csi-oss-ci`, and push `bd dolt push`.
 
